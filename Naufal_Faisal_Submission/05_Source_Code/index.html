@@ -1,0 +1,267 @@
+<!-- INDEX.HTML - the structure and content of the page.
+     A tag like <h2>...</h2> has an opening tag, content and a closing tag.
+     Attributes (id, class, href, alt) add extra information to a tag. -->
+<!DOCTYPE html>
+<!-- lang="en" tells screen readers which language to pronounce -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: makes phones use their real screen width. Without it, responsive CSS does not work. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Meaningful page title (shown in the browser tab and search results) -->
+  <title>Naufal Faisal | Aspiring Machine Learning Engineer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SKIP LINK: hidden until a keyboard user presses Tab; jumps past the menu to the main content -->
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- MODULE 12: navigation -->
+  <!-- <header> and <nav> are SEMANTIC tags: they describe meaning, which helps screen readers -->
+  <header class="header">
+    <a class="brand" href="#home">Naufal Faisal</a>
+    <!-- aria-expanded and aria-controls tell screen readers this button opens the menu with id="nav".
+         JavaScript flips aria-expanded between true and false -->
+    <button id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main navigation">
+      <!-- Each link href="#about" jumps to the element with id="about". No JavaScript needed for this -->
+      <a href="#about">About</a><a href="#career">Career</a><a href="#skills">Skills</a><a href="#education">Education</a>
+      <a href="#projects">Projects</a><a href="#cases">Case studies</a><a href="#roadmap">Roadmap</a>
+      <a href="#resume">Resume</a><a href="#journal">Journal</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- <main> holds the unique content of the page; the skip link points here -->
+  <main id="main">
+    <!-- MODULE 1: home -->
+    <section id="home" class="hero">
+      <!-- Original visual identity (a monogram). aria-hidden hides pure decoration from screen readers -->
+      <div class="monogram" aria-hidden="true">NF</div>
+      <div>
+        <!-- Only ONE h1 per page. Then h2 for sections and h3 for sub-parts (logical heading order) -->
+        <h1>Naufal Faisal</h1>
+        <p class="role">Aspiring Machine Learning Engineer</p>
+        <p>I am a Computer Science student at UMT who trains models on real-world data: underwater photos, multilingual text, job listings and social-media posts. I want to build and evaluate ML systems that people actually use.</p>
+        <p><!-- class="btn primary" = two classes; CSS styles .btn and .btn.primary -->
+        <a class="btn primary" href="#projects">View My Projects</a> <a class="btn" href="#contact">Contact Me</a> <a class="btn" href="assets/Naufal_Faisal_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></p>
+        <p>Skills preview: Python, PyTorch, TensorFlow, Computer Vision, NLP.</p>
+      </div>
+    </section>
+
+    <!-- MODULE 2: about -->
+    <section id="about">
+      <h2>About me</h2>
+      <p>I am a BSCS student at the University of Management and Technology (UMT), Lahore, in my 7th semester. I like turning an unclear question into a dataset, a model and a measurable result.</p>
+      <p>My experience so far is two internships in 2025, three personal ML projects and a final-year research project. I have no full-time work history.</p>
+      <h3>Strengths and values</h3>
+      <ul>
+        <li><b>Working with limited data:</b> in the marine project I used augmentation and transfer learning because labelled data was scarce.</li>
+        <li><b>Measuring results:</b> I evaluated the translation model with BLEU instead of judging it by eye.</li>
+        <li><b>Continuous learning:</b> I moved from computer vision to NLP to data analysis across my projects.</li>
+      </ul>
+    </section>
+
+    <!-- MODULE 3: career pathway -->
+    <section id="career">
+      <h2>Career pathway: Machine Learning Engineer</h2>
+      <p>A machine learning engineer takes a data problem, builds a model, tests and improves it, and prepares it to run reliably outside a notebook.</p>
+      <h3>Typical responsibilities</h3>
+      <ul><li>Collecting, cleaning and labelling data</li><li>Training and tuning models</li><li>Evaluating results and documenting limitations</li><li>Deploying and monitoring models</li></ul>
+      <p><b>Target role:</b> ML or AI internship, then an entry-level ML engineer. <b>Problems I like:</b> computer vision, language and predictive analytics.</p>
+      <p><b>Tools needed:</b> Python, PyTorch/TensorFlow, Pandas, Git. <b>What I have:</b> model training, evaluation basics, data analysis. <b>Gap:</b> deployment, MLOps, public repositories.</p>
+      <p><b>References:</b> <a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener noreferrer">Google ML Crash Course</a>, <a href="https://cs231n.github.io/" target="_blank" rel="noopener noreferrer">Stanford CS231n</a>.</p>
+    </section>
+
+    <!-- MODULE 4: skills -->
+    <section id="skills">
+      <h2>Skills and competencies</h2>
+      <div class="grid">
+        <div class="box"><h3>Languages</h3><ul>
+          <li>Python: applied independently in a project (<!-- Skill-to-evidence link: jumps to the case study that proves the skill -->
+          <a href="#case-marine">marine</a>)</li>
+          <li>C++: practiced in coursework</li></ul></div>
+        <div class="box"><h3>ML and deep learning</h3><ul>
+          <li>PyTorch, CNNs, transfer learning: applied independently (<a href="#case-marine">marine</a>)</li>
+          <li>TensorFlow/Keras: applied independently (<a href="#case-translation">translation</a>)</li>
+          <li>scikit-learn regression: applied independently (<a href="#case-jobs">jobs</a>)</li>
+          <li>RoBERTa / NLP: applied independently (<a href="#case-fyp">final year project</a>)</li></ul></div>
+        <div class="box"><h3>Data analysis</h3><ul>
+          <li>Pandas, NumPy, Matplotlib: applied independently (<a href="#case-jobs">jobs</a>)</li>
+          <li>OpenCV: practiced in coursework</li></ul></div>
+        <div class="box"><h3>Tools</h3><ul>
+          <li>Google Colab, Jupyter: applied independently (<a href="#case-marine">marine</a>)</li>
+          <li>Git/GitHub: foundational understanding</li></ul></div>
+      </div>
+      <p><b>Currently learning:</b> model deployment and MLOps, model evaluation (confusion matrices), GitHub workflow.</p>
+      <p><b>Priority gaps:</b> no public repositories yet, no deployed model yet.</p>
+    </section>
+
+    <!-- MODULE 5: education -->
+    <section id="education">
+      <h2>Education and learning</h2>
+      <p><b>BS Computer Science</b>, University of Management and Technology (UMT), Lahore. Currently in 7th semester, expected graduation 2027.</p>
+      <h3>Training and internships</h3>
+      <ul>
+        <li><b>AI &amp; Machine Learning Intern, Innoverse</b> (online, 6 weeks, Aug-Sep 2025).</li>
+        <li><b>Paid Intern, East Gate Industries</b> (on site, Jul-Oct 2025).</li>
+        <li><b>Final year project:</b> research on cyberbullying and implicit hate in Twitter data using RoBERTa.</li>
+      </ul>
+      <p>Through these internships I grasped the core concepts of machine learning and gained hands-on experience training models.</p>
+      <!-- <figure> groups an image with its caption. alt text describes the image for blind users -->
+      <figure>
+        <img src="assets/certificate.jpg" width="1100" height="778" alt="Innoverse certificate of completion awarded to Naufal Faisal for a 6-week AI and Machine Learning internship, dated 20 September 2025">
+        <figcaption>Innoverse certificate of completion, 20 Sep 2025.</figcaption>
+      </figure>
+    </section>
+
+    <!-- MODULE 6: project gallery -->
+    <section id="projects">
+      <h2>Project gallery</h2>
+      <!-- FILTER BUTTONS: JavaScript reads data-filter and the cards' data-category to decide what to show.
+           aria-pressed marks which button is selected -->
+      <div id="filters" role="group" aria-label="Filter projects by category">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="NLP" aria-pressed="false">NLP</button>
+        <button data-filter="Computer Vision" aria-pressed="false">Computer Vision</button>
+        <button data-filter="Data Science" aria-pressed="false">Data Science</button>
+        <label>Search: <input id="search" type="search" placeholder="e.g. PyTorch"></label>
+      </div>
+      <!-- PROJECT CARDS: the .grid class makes a responsive CSS Grid. Each card has data-category for the filter -->
+      <div class="grid" id="cards">
+        <article class="card" data-category="NLP">
+          <div class="thumb">NLP</div><h3>Cyberbullying and Implicit Hate (Final Year Project)</h3>
+          <p class="status">Research project</p>
+          <p>RoBERTa model to detect cyberbullying and implicit hate in Twitter data from Gen X, Y and Z.</p>
+          <p class="tech">Python, RoBERTa, NLP, Twitter data</p>
+          <p><a class="btn primary" href="#case-fyp">Case study</a></p>
+        </article>
+        <article class="card" data-category="Computer Vision">
+          <div class="thumb">Computer Vision</div><h3>Underwater Marine Life Identification</h3>
+          <p class="status">Completed</p>
+          <p>Image classification pipeline that identifies marine species from underwater photographs.</p>
+          <p class="tech">Python, PyTorch, TensorFlow, CNN, ResNet/VGG</p>
+          <p><a class="btn primary" href="#case-marine">Case study</a> <a class="btn" href="https://colab.research.google.com/drive/12VX97TEEylsvRM0zzEzchhswR_dG0bJn" target="_blank" rel="noopener noreferrer">Colab notebook</a></p>
+        </article>
+        <article class="card" data-category="NLP">
+          <div class="thumb">NLP</div><h3>Language Translation Model</h3>
+          <p class="status">Completed</p>
+          <p>Sequence-to-sequence model with attention that translates text between languages.</p>
+          <p class="tech">Python, TensorFlow, Keras, Transformer</p>
+          <p><a class="btn primary" href="#case-translation">Case study</a></p>
+        </article>
+        <article class="card" data-category="Data Science">
+          <div class="thumb">Data Science</div><h3>Job Saturation Analyzer</h3>
+          <p class="status">Completed</p>
+          <p>Scrapes job postings and predicts how saturated the market is for tech skill sets.</p>
+          <p class="tech">Python, Pandas, Matplotlib, BeautifulSoup, Regression</p>
+          <p><a class="btn primary" href="#case-jobs">Case study</a></p>
+        </article>
+      </div>
+      <!-- EMPTY STATE: hidden by default; JavaScript shows it when no project matches -->
+      <p id="empty" class="box" hidden>No projects match your filter. <button id="reset">Reset filters</button></p>
+    </section>
+
+    <!-- MODULE 7: case studies -->
+    <section id="cases">
+      <h2>Project case studies</h2>
+      <!-- <details> is a built-in click-to-expand box (no JavaScript needed).
+           Its id matches the card links, e.g. href="#case-fyp" -->
+      <details id="case-fyp"><summary>Final Year Project: Cyberbullying and Implicit Hate</summary><dl>
+        <dt>1. Overview</dt><dd>Research project analysing Twitter data from Gen X, Y and Z with a RoBERTa model.</dd>
+        <dt>2. Problem</dt><dd>Cyberbullying and implicit (indirect) hate speech are hard to detect, and it is unclear how they appear across generations.</dd>
+        <dt>4. Objectives</dt><dd>Detect cyberbullying and implicit hate in tweets and compare results across generations.</dd>
+        <dt>5. Tools</dt><dd>Python, RoBERTa, Twitter data.</dd>
+      </dl><p class="todo">Still to add: 3, 6-13 (users, approach, features, evidence, challenges, testing, results, lessons, links).</p></details>
+
+      <details id="case-marine"><summary>Underwater Marine Life Identification</summary><dl>
+        <dt>1. Overview</dt><dd>A CNN pipeline that identifies marine species from underwater photographs.</dd>
+        <dt>2. Problem</dt><dd>Underwater lighting is poor, labelled data is scarce and some species have far fewer images.</dd>
+        <dt>4. Objectives</dt><dd>Build a custom labelled dataset and train a classifier that works despite limited, imbalanced data.</dd>
+        <dt>5. Tools</dt><dd>Python, PyTorch/TensorFlow, ResNet/VGG, Google Colab.</dd>
+        <dt>6. Approach</dt><dd>Labelled a custom dataset, used augmentation for class imbalance and transfer learning on pretrained models.</dd>
+        <dt>9. Challenges</dt><dd>Imbalance (augmentation), limited data (transfer learning), poor lighting.</dd>
+        <dt>13. Links</dt><dd><a href="https://colab.research.google.com/drive/12VX97TEEylsvRM0zzEzchhswR_dG0bJn" target="_blank" rel="noopener noreferrer">Colab notebook</a></dd>
+      </dl><p class="todo">Still to add: 3, 7, 8, 10, 11, 12 (users, features, screenshots, testing, accuracy and limitations, lessons).</p></details>
+
+      <details id="case-translation"><summary>Language Translation Model</summary><dl>
+        <dt>1. Overview</dt><dd>A Transformer-style sequence-to-sequence network with attention that translates text between languages.</dd>
+        <dt>2. Problem</dt><dd>Translate text while keeping sentences fluent across varied sentence structures.</dd>
+        <dt>5. Tools</dt><dd>Python, TensorFlow/Keras, multilingual corpora.</dd>
+        <dt>6. Approach</dt><dd>Trained the attention-based network and tuned hyperparameters to reduce out-of-vocabulary errors.</dd>
+        <dt>10. Testing</dt><dd>Evaluated with BLEU score.</dd>
+      </dl><p class="todo">Still to add: 3, 4, 7-9, 11-13 (including your BLEU score).</p></details>
+
+      <details id="case-jobs"><summary>Job Saturation Analyzer</summary><dl>
+        <dt>1. Overview</dt><dd>A data pipeline and regression model that estimates job-market saturation per skill set.</dd>
+        <dt>2. Problem</dt><dd>Students cannot easily tell which tech skills have crowded job markets.</dd>
+        <dt>3. Users</dt><dd>Students and early-career developers choosing what to learn.</dd>
+        <dt>5. Tools</dt><dd>Python, BeautifulSoup, Requests, Pandas, Matplotlib, regression.</dd>
+        <dt>6. Approach</dt><dd>Scraped job postings, explored trends, then built a regression model that scores saturation per skill set.</dd>
+      </dl><p class="todo">Still to add: 4, 7-13 (objectives, features, evidence, challenges, testing, results, lessons, links).</p></details>
+    </section>
+
+    <!-- MODULE 8: roadmap -->
+    <section id="roadmap">
+      <h2>Career roadmap (next 9 months)</h2>
+      <!-- <ol> = ordered (numbered) list: the roadmap stages happen in sequence -->
+      <ol class="road">
+        <li><h3>1. Foundations <span class="status">In progress</span></h3><p>Dec 2026 - Jan 2027. Create a GitHub account and publish all four projects with a README. <b>Done when:</b> four public repositories anyone can run.</p></li>
+        <li><h3>2. Applied practice <span class="status">Planned</span></h3><p>Feb - Mar 2027. Evaluation report for the marine project with a confusion matrix. <b>Done when:</b> report published. Resource: Stanford CS231n.</p></li>
+        <li><h3>3. Portfolio development <span class="status">Planned</span></h3><p>Apr - Jun 2027. Deploy the marine classifier as a small web demo. <b>Done when:</b> public demo link works on mobile.</p></li>
+        <li><h3>4. Internship preparation <span class="status">Planned</span></h3><p>Jul - Sep 2027. Submit to one Kaggle competition and apply to 10 ML roles. <b>Done when:</b> submission posted and applications logged.</p></li>
+      </ol>
+    </section>
+
+    <!-- MODULE 9: resume -->
+    <section id="resume">
+      <h2>Resume and profiles</h2>
+      <p>BSCS student (expected 2027) with AI/ML internship experience and four projects in computer vision, NLP and data science. Skills: Python, C++, TensorFlow, Keras, PyTorch, scikit-learn, Pandas, OpenCV.</p>
+      <p><!-- download attribute makes the browser save the file. The PDF must be in the assets folder -->
+      <a class="btn primary" href="assets/Naufal_Faisal_Resume.pdf" download>Download resume (PDF)</a></p>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/naufal-faisal-39b60a305" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></li>
+        <li><a href="https://colab.research.google.com/drive/12VX97TEEylsvRM0zzEzchhswR_dG0bJn" target="_blank" rel="noopener noreferrer">Marine project on Google Colab</a></li>
+      </ul>
+    </section>
+
+    <!-- MODULE 10: journal -->
+    <section id="journal">
+      <h2>Learning journal</h2>
+      <article class="box"><h3>Fixing class imbalance in the marine dataset</h3><p class="meta">Date: add exact date | Topic: data augmentation</p>
+        <p><b>Learned:</b> a model can look accurate while ignoring rare classes. <b>Challenge:</b> rare species had too few photos. <b>Resolved by:</b> augmenting the under-represented classes. <b>To improve:</b> report per-class metrics, not only overall accuracy.</p></article>
+      <article class="box"><h3>Why transfer learning helped with little data</h3><p class="meta">Date: add exact date | Topic: transfer learning</p>
+        <p><b>Learned:</b> pretrained ResNet and VGG already know general visual features. <b>Challenge:</b> training from scratch gave weak results. <b>Resolved by:</b> reusing pretrained models on my images. <b>To improve:</b> compare more architectures.</p></article>
+      <article class="box"><h3>Checking translation quality with BLEU</h3><p class="meta">Date: add exact date | Topic: evaluation</p>
+        <p><b>Learned:</b> BLEU gives a score but misses some fluency problems. <b>Challenge:</b> out-of-vocabulary words hurt translations. <b>Resolved by:</b> tuning hyperparameters and re-measuring. <b>To improve:</b> add a human review of samples.</p></article>
+    </section>
+
+    <!-- MODULE 11: contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:cjoe3659@gmail.com">cjoe3659@gmail.com</a> | Phone: +92 316 260 6566 | Lahore, Pakistan</p>
+      <p><b>Demo form:</b> this form does not send messages. When valid, it opens your email app with the message filled in. Nothing you type is stored.</p>
+      <!-- novalidate turns off the browser's own messages so OUR JavaScript validation shows clear field-level errors.
+           Each <label for="x"> is linked to the input with id="x" (accessible form) -->
+      <form id="form" novalidate>
+        <label for="name">Name</label><input id="name" autocomplete="name"><!-- empty <span> where JavaScript writes the error message for the field above -->
+        <span class="error" id="name-error"></span>
+        <label for="email">Email address</label><input id="email" type="email" autocomplete="email"><span class="error" id="email-error"></span>
+        <label for="subject">Subject</label><input id="subject"><span class="error" id="subject-error"></span>
+        <label for="message">Message</label><textarea id="message" rows="5"></textarea><span class="error" id="message-error"></span>
+        <button class="btn primary" type="submit">Open in my email app</button>
+        <!-- role="status": screen readers announce the text when JavaScript changes it -->
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Naufal Faisal. Built with HTML, CSS and JavaScript.</p>
+    <p><a href="#home">Home</a> | <a href="#projects">Projects</a> | <a href="assets/Naufal_Faisal_Resume.pdf">Resume</a> | <a href="https://www.linkedin.com/in/naufal-faisal-39b60a305" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+  </footer>
+  <!-- Back-to-top button: hidden until the user scrolls down 500px -->
+  <button id="top" aria-label="Back to top" hidden>Top</button>
+  <!-- JavaScript is loaded LAST so the page content exists before the script looks for it -->
+  <script src="script.js"></script>
+</body>
+</html>

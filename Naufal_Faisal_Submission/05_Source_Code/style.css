@@ -1,0 +1,105 @@
+/* =====================================================================
+   STYLE.CSS - how the page LOOKS.
+   A CSS rule = selector { property: value; }
+   The selector says WHICH elements, the properties say HOW they look.
+   ===================================================================== */
+
+/* ---------- 1. VARIABLES AND BASICS ---------- */
+/* :root = the whole page. --name defines a variable; var(--name) uses it.
+   To change the theme colours, edit only these four lines. */
+:root{--bg:#f7f3ec;--ink:#1f1b2e;--accent:#c2410c;--link:#4338ca}
+
+/* * = every element. border-box makes width INCLUDE padding and border,
+   so boxes never grow bigger than the size we set. */
+*{box-sizing:border-box}
+
+/* smooth = clicking a menu link glides to the section instead of jumping.
+   scroll-padding-top leaves space so the sticky header doesn't cover headings. */
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+
+/* margin:0 removes the browser's default gap; font shorthand = size/line-height family */
+body{margin:0;font:16px/1.6 Arial,sans-serif;background:var(--bg);color:var(--ink)}
+
+/* Makes the HTML 'hidden' attribute always win. The filter and the
+   back-to-top button rely on this to hide things. */
+[hidden]{display:none!important}
+
+a{color:var(--link)}
+
+/* Keyboard focus ring. :focus-visible only shows it for keyboard users.
+   A visible focus indicator is an accessibility requirement. */
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Centres each section: max-width stops lines getting too long on big screens,
+   margin:0 auto centres the box, padding gives breathing space inside. */
+section,footer{max-width:960px;margin:0 auto;padding:3rem 1.2rem}
+h1,h2,h3{line-height:1.2}
+
+/* Skip link: parked far off-screen, moved into view only when focused by Tab. */
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem}
+
+/* ---------- 2. HEADER AND NAVIGATION (FLEXBOX) ---------- */
+/* sticky = stays at the top while scrolling.
+   display:flex puts children in a row; flex-wrap lets them drop to a new line;
+   justify-content:space-between pushes the brand left and the menu right. */
+.header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem 1.2rem;background:var(--ink)}
+.brand{color:#fff;font-weight:bold;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:.2rem}
+nav a{color:#ddd8ec;text-decoration:none;padding:.3rem .6rem;border-radius:6px;font-size:.9rem}
+/* .active is added by JavaScript to the link of the section you are viewing */
+nav a:hover,nav a.active{background:var(--accent);color:#fff}
+/* The menu button is hidden on desktop; the media query at the bottom shows it on phones. */
+#menu-btn{display:none}
+
+/* ---------- 3. BUTTONS, BOXES AND CARDS ---------- */
+button,.btn{font:inherit;cursor:pointer;display:inline-block;padding:.4rem 1rem;margin:.2rem 0;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;text-decoration:none}
+.btn.primary{background:var(--accent);color:#fff}   /* .btn.primary = element with BOTH classes */
+
+/* One shared style for several different elements (comma = "or") */
+.box,.card,details,form{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:1rem;margin-bottom:1rem}
+
+/* CSS GRID: repeat(auto-fill, minmax(260px,1fr)) means "make as many columns as fit,
+   each at least 260px wide, and share any leftover space equally".
+   That is why cards become 3 columns on desktop and 1 on mobile with no extra code. */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+
+/* Negative margins pull the coloured banner out to the card's edges */
+.card .thumb{margin:-1rem -1rem 1rem;padding:2rem 1rem;background:#ffd8a8;border-bottom:2px solid var(--ink);font-weight:bold;text-align:center}
+.status{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:99px;padding:0 .6rem;font-size:.85rem}
+.tech,.meta{font-size:.9rem;color:#4b4560}
+#filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1rem}
+/* [aria-pressed=true] = the currently selected filter button (set by JavaScript) */
+#filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* ---------- 4. HERO, IMAGES AND FORM ---------- */
+/* Two columns: a fixed 200px monogram and a flexible text area (1fr = the rest) */
+.hero{display:grid;grid-template-columns:200px 1fr;gap:2rem;align-items:center;min-height:70vh}
+/* The monogram is my original visual identity: big "NF" letters in a box with an offset shadow */
+.monogram{font:bold 4.5rem Arial,sans-serif;text-align:center;padding:2rem 0;color:#fff;background:var(--accent);border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink)}
+.role{font-size:1.3rem;color:var(--accent);font-weight:bold}
+/* max-width:100% + height:auto = images shrink to fit small screens without distortion */
+figure{margin:1rem 0}figure img{max-width:100%;height:auto;border:2px solid var(--ink)}
+label{display:block;margin-top:.8rem;font-weight:bold}
+input,textarea{width:100%;font:inherit;padding:.5rem;border:2px solid var(--ink);border-radius:6px}
+#filters input{width:180px}
+/* Invalid fields get an orange border (JavaScript sets aria-invalid) */
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--accent);background:#fff4ec}
+.error,.todo{color:var(--accent);font-size:.9rem}
+.todo{border:1px dashed var(--accent);padding:.3rem .6rem}
+dt{font-weight:bold;margin-top:.6rem}dd{margin:0}
+.road{list-style:none;padding:0}
+.road li{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:1rem;margin-bottom:1rem}
+footer{border-top:2px solid var(--ink);text-align:center;font-size:.9rem}
+/* position:fixed = stays in the bottom-right corner even while scrolling */
+#top{position:fixed;right:1rem;bottom:1rem}
+
+/* ---------- 5. RESPONSIVE DESIGN (MEDIA QUERY) ---------- */
+/* These rules apply ONLY when the screen is 800px wide or less (tablets and phones). */
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr}      /* hero becomes one column */
+  .monogram{max-width:160px}
+  #menu-btn{display:block}              /* show the Menu button */
+  nav{display:none;width:100%;flex-direction:column}  /* hide links until opened */
+  nav.open{display:flex}                /* JavaScript adds .open to show them */
+}
